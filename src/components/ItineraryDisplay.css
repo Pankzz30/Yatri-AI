@@ -1,0 +1,87 @@
+.itinerary-display {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.trip-header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 30px;
+    background: var(--surface-color);
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+}
+
+.trip-header h1 {
+    margin: 0 0 15px 0;
+    color: var(--text-color);
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.trip-summary {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.attractions-section, .itinerary-section {
+    margin-bottom: 40px;
+    background: var(--surface-color);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+}
+
+.attractions-section h2, .itinerary-section h2 {
+    margin: 0 0 20px 0;
+    color: var(--text-color);
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.attractions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.itinerary-days {
+    display: grid;
+    gap: 20px;
+}
+
+.day-card {
+    padding: 25px;
+    background: var(--background-color);
+    border-radius: 10px;
+    border-left: 4px solid var(--primary-color);
+    transition: all 0.3s ease;
+}
+
+.day-card h3 {
+    margin: 0 0 15px 0;
+    color: var(--text-color);
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.day-card ul {
+    margin: 0;
+    padding-left: 20px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.day-card li {
+    margin-bottom: 8px;
+}
+
+@media (max-width: 768px) {
+    .attractions-grid {
+        grid-template-columns: 1fr;
+    }
+}

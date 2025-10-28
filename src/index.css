@@ -1,0 +1,43 @@
+:root {
+    --primary-color: #D32F2F;
+    --secondary-color: #FFEBEE;
+    --background-color: #FFFFFF;
+    --surface-color: #FFFFFF;
+    --text-color: #212121;
+    --text-secondary: #666666;
+    --border-color: #E0E0E0;
+    --shadow: 0 4px 20px rgba(211, 47, 47, 0.1);
+    --gradient: linear-gradient(135deg, #D32F2F 0%, #F44336 100%);
+}
+
+.dark-theme {
+    --primary-color: #D32F2F;
+    --secondary-color: #1A1A1A;
+    --background-color: #121212;
+    --surface-color: #1E1E1E;
+    --text-color: #E0E0E0;
+    --text-secondary: #B0B0B0;
+    --border-color: #333333;
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    --gradient: linear-gradient(135deg, #D32F2F 0%, #F44336 100%);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--background-color);
+    color: var(--text-color);
+    height: 100vh;
+    transition: all 0.3s ease;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+    height: 100vh;
+}

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini Chatbot</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+    <!-- Auth Modal -->
+    <div class="auth-modal" id="authModal">
+        <div class="auth-container">
+            <div class="form-container" id="formContainer">
+                <!-- Login Form -->
+                <div class="form login-form active" id="loginForm">
+                    <h2>Welcome Back</h2>
+                    <form id="loginFormElement">
+                        <div class="input-group">
+                            <input type="email" id="loginEmail" required>
+                            <label>Email</label>
+                        </div>
+                        <div class="input-group">
+                            <input type="password" id="loginPassword" required>
+                            <label>Password</label>
+                        </div>
+                        <button type="submit" class="btn">Login</button>
+                    </form>
+                    <div class="google-signin">
+                        <div id="g_id_onload" data-client_id="76523841067-jcun1mavdvajopscn0tcn4sq3mrbgror.apps.googleusercontent.com" data-context="signin" data-ux_mode="popup" data-callback="handleCredentialResponse"></div>
+                        <div class="g_id_signin" data-type="standard"></div>
+                    </div>
+                    <p class="switch-text">Don't have an account? <span class="switch-link" onclick="switchToSignup()">Sign up</span></p>
+                </div>
+
+                <!-- Signup Form -->
+                <div class="form signup-form" id="signupForm">
+                    <h2>Create Account</h2>
+                    <form id="signupFormElement">
+                        <div class="input-group">
+                            <input type="text" id="signupName" required>
+                            <label>Full Name</label>
+                        </div>
+                        <div class="input-group">
+                            <input type="email" id="signupEmail" required>
+                            <label>Email</label>
+                        </div>
+                        <div class="input-group">
+                            <input type="password" id="signupPassword" required>
+                            <label>Password</label>
+                        </div>
+                        <div class="input-group">
+                            <input type="password" id="confirmPassword" required>
+                            <label>Confirm Password</label>
+                        </div>
+                        <button type="submit" class="btn">Sign Up</button>
+                    </form>
+                    <p class="switch-text">Already have an account? <span class="switch-link" onclick="switchToLogin()">Login</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Interface -->
+    <div class="container" id="chatContainer" style="display:none;">
+        <div class="header">
+            <h1>Gemini Chatbot</h1>
+            <div class="user-info">
+                <span id="userName"></span>
+                <button id="logoutBtn">Logout</button>
+            </div>
+        </div>
+        
+        <div class="chat-window" id="chatWindow">
+            <div class="message bot-message">
+                <div class="message-content">Hello! I'm your Gemini AI assistant. Start chatting!</div>
+            </div>
+        </div>
+        
+        <div class="input-container">
+            <input type="text" id="messageInput" placeholder="Type your message..." />
+            <button id="sendButton">Send</button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
