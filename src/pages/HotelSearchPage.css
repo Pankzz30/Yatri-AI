@@ -35,6 +35,11 @@
   font-style: italic;
 }
 
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
 .hotel-list {
   flex: 1;
   overflow-y: auto;

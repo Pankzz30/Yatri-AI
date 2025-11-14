@@ -1,16 +1,18 @@
 import React from 'react';
 
 const HotelCard = ({ hotel, isSelected, onSelect }) => {
-  const getPhotoUrl = (photos) => {
-    if (photos && photos.length > 0) {
-      return photos[0].getUrl({ maxWidth: 300, maxHeight: 200 });
+  const getHotelIcon = (tourismType) => {
+    switch (tourismType) {
+      case 'hotel': return '🏨';
+      case 'guest_house': return '🏠';
+      case 'hostel': return '🏠';
+      default: return '🏨';
     }
-    return 'https://via.placeholder.com/300x200?text=No+Image';
   };
 
-  const getPriceLevel = (level) => {
-    if (!level) return '';
-    return '₹'.repeat(level);
+  const getStarRating = (rating) => {
+    if (!rating) return null;
+    return '⭐'.repeat(Math.floor(rating));
   };
 
   return (
@@ -20,41 +22,51 @@ const HotelCard = ({ hotel, isSelected, onSelect }) => {
       onClick={onSelect}
       onMouseEnter={onSelect}
     >
-      <div className="hotel-image">
-        <img
-          src={getPhotoUrl(hotel.photos)}
-          alt={hotel.name}
-          onError={(e) => {
-            e.target.src = 'https://via.placeholder.com/300x200?text=No+Image';
-          }}
-        />
+      <div className="hotel-image" style={{
+        background: 'linear-gradient(135deg, #E63946 0%, #F77F00 100%)',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        fontSize: '48px'
+      }}>
+        {getHotelIcon(hotel.tourism_type)}
       </div>
       <div className="hotel-details">
         <h3 className="hotel-name">{hotel.name}</h3>
         <div className="hotel-info">
           {hotel.rating && (
             <div className="hotel-rating">
-              <span className="stars">⭐</span>
-              <span className="rating-value">{hotel.rating}/5</span>
+              <span className="stars">{getStarRating(hotel.rating)}</span>
+              <span className="rating-value">{hotel.rating} stars</span>
             </div>
           )}
-          {hotel.priceLevel && (
-            <div className="hotel-price">
-              {getPriceLevel(hotel.priceLevel)}
+          {hotel.tourism_type && (
+            <div className="hotel-type" style={{
+              background: '#E63946',
+              color: 'white',
+              padding: '2px 8px',
+              borderRadius: '12px',
+              fontSize: '12px',
+              textTransform: 'capitalize'
+            }}>
+              {hotel.tourism_type.replace('_', ' ')}
             </div>
           )}
         </div>
         {hotel.vicinity && (
           <p className="hotel-location">{hotel.vicinity}</p>
         )}
-        {hotel.types && (
-          <div className="hotel-types">
-            {hotel.types.slice(0, 2).map((type, index) => (
-              <span key={index} className="hotel-type">
-                {type.replace(/_/g, ' ')}
-              </span>
-            ))}
+        {hotel.amenities && (
+          <div className="hotel-amenities" style={{ marginTop: '8px', fontSize: '12px' }}>
+            {hotel.amenities.wifi && <span style={{ marginRight: '8px', color: '#10b981' }}>📶 WiFi</span>}
+            {hotel.amenities.parking && <span style={{ marginRight: '8px', color: '#3b82f6' }}>🅿️ Parking</span>}
+            {hotel.amenities.restaurant && <span style={{ color: '#f59e0b' }}>🍽️ Restaurant</span>}
           </div>
+        )}
+        {hotel.phone && (
+          <p style={{ margin: '4px 0', fontSize: '12px', color: '#666' }}>
+            📞 {hotel.phone}
+          </p>
         )}
       </div>
     </div>
